@@ -1,58 +1,55 @@
-# PART 1: Ask the club member for their details
-name = input("Enter your real name, Club Member: ")
-club = input("Enter your school club name: ")
+# ============================================================
+# Classroom Points Calculator
+# ============================================================
  
-# PART 2: Store the member's details using different data types
-member_number = 8
-points_earned = 9.5
-event_count = 6
-meeting_hours = 1.5
-is_active = True
+# --- Assignment Operator (=) ---
+# Store the points earned by 5 classroom teams
+team1 = 120
+team2 = 95
+team3 = 140
+team4 = 110
+team5 = 85
  
-# PART 3: Print each detail along with its data type
-print("Name:", name, "-> type:", type(name))
-print("Club:", club, "-> type:", type(club))
-print("Member Number:", member_number, "-> type:", type(member_number))
-print("Points Earned:", points_earned, "-> type:", type(points_earned))
-print("Event Count:", event_count, "-> type:", type(event_count))
-print("Meeting Hours:", meeting_hours, "-> type:", type(meeting_hours))
-print("Is Active:", is_active, "-> type:", type(is_active))
+# --- Arithmetic Operators (+, -, *, /) ---
+# Calculate total and average points
+total = team1 + team2 + team3 + team4 + team5
+average = total / 5
  
-# PART 4: Typecast the numbers and true/false value into text
-member_number_text = str(member_number)
-event_count_text = str(event_count)
-points_text = str(points_earned)
-status_text = str(is_active)
+print("Total points       :", total)
+print("Average per team   :", average)
  
-print("Member Number as text:", member_number_text, "-> type:", type(member_number_text))
-print("Event Count as text:", event_count_text, "-> type:", type(event_count_text))
-print("Points as text:", points_text, "-> type:", type(points_text))
-print("Status as text:", status_text, "-> type:", type(status_text))
+# Each point gives 2 reward stars
+stars_per_point = 2
+reward_stars = total * stars_per_point
+print("Total reward stars :", reward_stars)
  
-# PART 5: Slice the name to create a badge code
-first_three = name[0:3]
-last_letter = name[-1:]
-badge_code = first_three + last_letter
+# --- Floor Division (//) and Modulus (%) ---
+# Pack reward stars into boxes of 25 stars each
+boxes = reward_stars // 25
+leftover = reward_stars % 25
  
-print("First 3 letters of name:", first_three)
-print("Last letter of name:", last_letter)
-print("Badge Code:", badge_code)
+print("Full boxes packed  :", boxes)
+print("Leftover stars     :", leftover)
  
-# PART 6: Reverse the club name using slicing
-reversed_club = club[::-1]
-print("Reversed Club Name:", reversed_club)
+# --- Comparison Operators (>, <, ==, >=) ---
+# Compare this week's points with last week's points
+last_week = 500
  
-# PART 7: Join everything together to build the final badge message
-badge_line_1 = "CLUB MEMBER " + badge_code.upper()
-badge_line_2 = "ID: " + member_number_text + " | EVENTS: " + event_count_text
-badge_line_3 = "POINTS: " + points_text + " | ACTIVE: " + status_text
-badge_line_4 = "SECRET CLUB CODE: " + reversed_club.upper()
+print("Better than last week? :", total > last_week)
+print("Same as last week?     :", total == last_week)
+print("At least as good?      :", total >= last_week)
  
-# PART 8: Print the complete school club badge
-print("")
-print("===== SCHOOL CLUB MEMBER BADGE =====")
-print(badge_line_1)
-print(badge_line_2)
-print(badge_line_3)
-print(badge_line_4)
-print("====================================")
+# --- Assignment Operators (+=, -=) ---
+# Bonus challenge adds 30 points to the total
+total += 30
+print("After bonus points :", total)
+ 
+# 15 points are removed for missed tasks
+total -= 15
+print("After missed tasks :", total)
+ 
+# Final reward box count after all changes
+reward_stars = total * stars_per_point
+boxes = reward_stars // 25
+ 
+print("Final boxes packed :", boxes)
